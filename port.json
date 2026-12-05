@@ -1,0 +1,18 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md); \"translated\": how the game is translated, \"3ds\": what belongs to that console.",
+  "name": "particlesdemo",
+  "title": "Particles Demo",
+  "description": "Flixel FlxEmitter and particles demo",
+  "author": "TestSubject06 / FlashPorter",
+  "original_repo": "TestSubject06/ParticlesDemo",
+  "asset_root": "original",
+  "3ds": {
+    "keys": [
+      ["A", 65536, "MenuState", null],
+      ["TOUCH", 65536, "MenuState", null],
+      ["A", 65536, "PlayState", "Collision"],
+      ["B", 65536, "PlayState", "Gravity"],
+      ["SELECT", 65536, "PlayState", "Quit"]
+    ]
+  }
+}

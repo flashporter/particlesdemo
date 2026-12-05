@@ -1,0 +1,13 @@
+# ParticlesDemo smoke test. The lower screen shows the game's buttons as touch buttons.
+# start ("click to start"): A
+10 btn A down
+14 btn A up
+# Collision on: A
+100 btn A down
+104 btn A up
+# Gravity on: B
+200 btn B down
+204 btn B up
+# Collision off again by touching the first panel button (top of the panel)
+400 touch 160 80
+404 touch up
