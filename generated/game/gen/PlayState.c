@@ -40,7 +40,7 @@ void PlayState_create(PlayState *self)
 	FlxG_set_flashFramerate(60);
 	/* Here we actually initialize out emitter */
 	/* The parameters are        X   Y                Size (Maximum number of particles the emitter can store) */
-	AS3_STORE_WB(FlxEmitter *, self->theEmitter, FlxEmitter_new(10, ((Number)FlxG_height / 2), 200));
+	AS3_STORE_FIELD(FlxEmitter *, self, self->theEmitter, FlxEmitter_new(10, ((Number)FlxG_height / 2), 200));
 	/* Now by default the emitter is going to have some properties set on it and can be used immediately */
 	/* but we're going to change a few things. */
 	/* First this emitter is on the side of the screen, and we want to show off the movement of the particles */
@@ -55,30 +55,30 @@ void PlayState_create(PlayState *self)
 	/* Now it's almost ready to use, but first we need to give it some pixels to spit out! */
 	/* Lets fill the emitter with some white pixels */
 	for (i = 0; i < ((Number)(FlxGroup_get_maxSize((FlxGroup *)self->theEmitter)) / 2); i++) {
-		AS3_STORE_WB(FlxParticle *, self->whitePixel, FlxParticle_new());
+		AS3_STORE_FIELD(FlxParticle *, self, self->whitePixel, FlxParticle_new());
 		FlxSprite_makeGraphic((FlxSprite *)self->whitePixel, 2, 2, 0xFFFFFFFFu, false, NULL);
 		AS3_NN(FlxParticle *, self->whitePixel)->visible = false;
 		/* Make sure the particle doesn't show up at (0, 0) */
 		FlxGroup_add((FlxGroup *)self->theEmitter, (FlxBasic *)self->whitePixel);
-		AS3_STORE_WB(FlxParticle *, self->whitePixel, FlxParticle_new());
+		AS3_STORE_FIELD(FlxParticle *, self, self->whitePixel, FlxParticle_new());
 		FlxSprite_makeGraphic((FlxSprite *)self->whitePixel, 1, 1, 0xFFFFFFFFu, false, NULL);
 		AS3_NN(FlxParticle *, self->whitePixel)->visible = false;
 		FlxGroup_add((FlxGroup *)self->theEmitter, (FlxBasic *)self->whitePixel);
 	}
 	/* Now let's setup some buttons for messing with the emitter. */
-	AS3_STORE_WB(FlxButton *, self->collisionButton, FlxButton_new(2, (Number)(((int64_t)FlxG_height - 22)), "Collision", any_fn(self, (void *)PlayState_onCollision)));
+	AS3_STORE_FIELD(FlxButton *, self, self->collisionButton, FlxButton_new(2, (Number)(((int64_t)FlxG_height - 22)), "Collision", any_fn(self, (void *)PlayState_onCollision)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->collisionButton);
-	AS3_STORE_WB(FlxButton *, self->gravityButton, FlxButton_new(82, (Number)(((int64_t)FlxG_height - 22)), "Gravity", any_fn(self, (void *)PlayState_onGravity)));
+	AS3_STORE_FIELD(FlxButton *, self, self->gravityButton, FlxButton_new(82, (Number)(((int64_t)FlxG_height - 22)), "Gravity", any_fn(self, (void *)PlayState_onGravity)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->gravityButton);
-	AS3_STORE_WB(FlxButton *, self->quitButton, FlxButton_new(320, (Number)(((int64_t)FlxG_height - 22)), "Quit", any_fn(self, (void *)PlayState_onQuit)));
+	AS3_STORE_FIELD(FlxButton *, self, self->quitButton, FlxButton_new(320, (Number)(((int64_t)FlxG_height - 22)), "Quit", any_fn(self, (void *)PlayState_onQuit)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->quitButton);
 	/* I'll just leave this here */
-	AS3_STORE_WB(FlxText *, self->topText, FlxText_new(0, 2, FlxG_width, "Welcome", true));
+	AS3_STORE_FIELD(FlxText *, self, self->topText, FlxText_new(0, 2, FlxG_width, "Welcome", true));
 	FlxText_set_alignment(self->topText, "center");
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->topText);
 	/* Lets setup some walls for our pixels to collide against */
-	AS3_STORE_WB(FlxGroup *, self->collisionGroup, FlxGroup_new(0));
-	AS3_STORE_WB(FlxSprite *, self->wall, FlxSprite_new(100, 100, NULL));
+	AS3_STORE_FIELD(FlxGroup *, self, self->collisionGroup, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->wall, FlxSprite_new(100, 100, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->wall, 10, 100, AS3_UINT(0x50FFFFFF), false, NULL);
 	/* Make it darker - easier on the eyes :) */
 	AS3_NN(FlxSprite *, self->wall)->visible = (FlxObject_set_solid((FlxObject *)self->wall, false), false);
@@ -87,7 +87,7 @@ void PlayState_create(PlayState *self)
 	/* Lets make sure the pixels don't push out wall away! (though it does look funny) */
 	FlxGroup_add((FlxGroup *)self->collisionGroup, (FlxBasic *)self->wall);
 	/* Duplicate our wall but this time it's a floor to catch gravity affected particles */
-	AS3_STORE_WB(FlxSprite *, self->floor_, FlxSprite_new(10, 267, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->floor_, FlxSprite_new(10, 267, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->floor_, (uint32_t)(((int64_t)FlxG_width - 20)), 10, AS3_UINT(0x50FFFFFF), false, NULL);
 	AS3_NN(FlxSprite *, self->floor_)->visible = (FlxObject_set_solid((FlxObject *)self->floor_, false), false);
 	AS3_NN(FlxSprite *, self->floor_)->immovable = true;
