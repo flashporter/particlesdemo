@@ -14,6 +14,8 @@ static const GameVT ParticlesDemo_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,53 @@ static const GameVT ParticlesDemo_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef ParticlesDemo_gcRefs[] = {
+	{(uint16_t)offsetof(ParticlesDemo, _listeners), 1},
+	{(uint16_t)offsetof(ParticlesDemo, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ParticlesDemo, name), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _mask), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _maskOwner), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _parent), 0},
+	{(uint16_t)offsetof(ParticlesDemo, loadedBy), 0},
+	{(uint16_t)offsetof(ParticlesDemo, blendMode), 0},
+	{(uint16_t)offsetof(ParticlesDemo, filters), 0},
+	{(uint16_t)offsetof(ParticlesDemo, scrollRect), 0},
+	{(uint16_t)offsetof(ParticlesDemo, opaqueBackground), 1},
+	{(uint16_t)offsetof(ParticlesDemo, accessibilityProperties), 1},
+	{(uint16_t)offsetof(ParticlesDemo, scale9Grid), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _cacheBd), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _cacheM), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _ct), 0},
+	{(uint16_t)offsetof(ParticlesDemo, focusRect), 1},
+	{(uint16_t)offsetof(ParticlesDemo, contextMenu), 1},
+	{(uint16_t)offsetof(ParticlesDemo, _children), 0},
+	{(uint16_t)offsetof(ParticlesDemo, hitArea), 0},
+	{(uint16_t)offsetof(ParticlesDemo, soundTransform), 1},
+	{(uint16_t)offsetof(ParticlesDemo, _graphics), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _state), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _mouse), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _iState), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _requestedState), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _focus), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _soundTray), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _soundTrayBars), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _debugger), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _replay), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _replayCancelKeys), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _replayCallback), 1},
+};
 const As3Class ParticlesDemo_class = {
 	"ParticlesDemo", &FlxGame_class, (void *(*)(void))ParticlesDemo_new,
 	.gvt = &ParticlesDemo_gvt,
+	.gcRefs = ParticlesDemo_gcRefs,
+	.gcRefCount = 33,
 };
 
 ParticlesDemo *ParticlesDemo_new(void)
 {
 	if (!ParticlesDemo_inited)
 		ParticlesDemo_static_init();
-	ParticlesDemo *self = as3_alloc_obj(sizeof *self);
+	ParticlesDemo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ParticlesDemo_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);
