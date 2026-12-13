@@ -21,6 +21,7 @@ static const GameVT ParticlesDemo_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef ParticlesDemo_gcRefs[] = {
 	{(uint16_t)offsetof(ParticlesDemo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(ParticlesDemo, scale9Grid), 0},
 	{(uint16_t)offsetof(ParticlesDemo, _cacheBd), 0},
-	{(uint16_t)offsetof(ParticlesDemo, _cacheM), 0},
 	{(uint16_t)offsetof(ParticlesDemo, _ct), 0},
 	{(uint16_t)offsetof(ParticlesDemo, focusRect), 1},
 	{(uint16_t)offsetof(ParticlesDemo, contextMenu), 1},
@@ -67,7 +67,7 @@ const As3Class ParticlesDemo_class = {
 	"ParticlesDemo", &FlxGame_class, (void *(*)(void))ParticlesDemo_new,
 	.gvt = &ParticlesDemo_gvt,
 	.gcRefs = ParticlesDemo_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 32,
 };
 
 ParticlesDemo *ParticlesDemo_new(void)
