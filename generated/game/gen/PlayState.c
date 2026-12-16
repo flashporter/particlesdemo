@@ -51,6 +51,8 @@ void PlayState_ctor(PlayState *self)
 void PlayState_create(PlayState *self)
 {
 	int32_t i = 0;
+	FlxSprite *_t1;
+	FlxSprite *_t2;
 	AS3_SELF(self);
 	FlxG_set_framerate(60);
 	FlxG_set_flashFramerate(60);
@@ -97,7 +99,7 @@ void PlayState_create(PlayState *self)
 	AS3_STORE_FIELD(FlxSprite *, self, self->wall, FlxSprite_new(100, 100, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->wall, 10, 100, AS3_UINT(0x50FFFFFF), false, NULL);
 	/* Make it darker - easier on the eyes :) */
-	AS3_NN(FlxSprite *, self->wall)->visible = (FlxObject_set_solid((FlxObject *)self->wall, false), false);
+	_t1 = self->wall, AS3_NN(FlxSprite *, _t1)->visible = (FlxObject_set_solid((FlxObject *)self->wall, false), false);
 	/* Set both the visibility AND the solidity to false, in one go */
 	AS3_NN(FlxSprite *, self->wall)->immovable = true;
 	/* Lets make sure the pixels don't push out wall away! (though it does look funny) */
@@ -105,7 +107,7 @@ void PlayState_create(PlayState *self)
 	/* Duplicate our wall but this time it's a floor to catch gravity affected particles */
 	AS3_STORE_FIELD(FlxSprite *, self, self->floor_, FlxSprite_new(10, 267, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->floor_, (uint32_t)(((int64_t)FlxG_width - 20)), 10, AS3_UINT(0x50FFFFFF), false, NULL);
-	AS3_NN(FlxSprite *, self->floor_)->visible = (FlxObject_set_solid((FlxObject *)self->floor_, false), false);
+	_t2 = self->floor_, AS3_NN(FlxSprite *, _t2)->visible = (FlxObject_set_solid((FlxObject *)self->floor_, false), false);
 	AS3_NN(FlxSprite *, self->floor_)->immovable = true;
 	FlxGroup_add((FlxGroup *)self->collisionGroup, (FlxBasic *)self->floor_);
 	/* Please note that this demo makes the walls themselves not collide, for the sake of simplicity. */
@@ -137,6 +139,11 @@ void PlayState_update(PlayState *self)
 /* This is run when you flip the collision */
 void PlayState_onCollision(PlayState *self)
 {
+	FlxSprite *_t1;
+	FlxSprite *_t2;
+	FlxSprite *_t3;
+	bool _t4;
+	bool _t5;
 	AS3_SELF(self);
 	self->isCollisionOn = !self->isCollisionOn;
 	if (self->isCollisionOn) {
@@ -156,7 +163,7 @@ void PlayState_onCollision(PlayState *self)
 		FlxText_set_text(self->topText, "Collision: ON");
 	} else {
 		/* Turn off the wall and floor, completely */
-		FlxObject_set_solid((FlxObject *)self->wall, (FlxObject_set_solid((FlxObject *)self->floor_, (AS3_NN(FlxSprite *, self->wall)->visible = (AS3_NN(FlxSprite *, self->floor_)->visible = false))), (AS3_NN(FlxSprite *, self->wall)->visible = (AS3_NN(FlxSprite *, self->floor_)->visible = false))));
+		_t1 = self->wall, FlxObject_set_solid((FlxObject *)_t1, (_t5 = ((_t2 = self->floor_, FlxObject_set_solid((FlxObject *)_t2, (_t4 = ((_t3 = self->wall, AS3_NN(FlxSprite *, _t3)->visible = (AS3_NN(FlxSprite *, self->floor_)->visible = false)))))), _t4)));
 		FlxText_set_text(self->topText, "Collision: OFF");
 	}
 	FlxSprite_set_alpha((FlxSprite *)self->topText, 1);
