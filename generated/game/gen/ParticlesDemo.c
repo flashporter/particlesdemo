@@ -43,6 +43,7 @@ static const As3GcRef ParticlesDemo_gcRefs[] = {
 	{(uint16_t)offsetof(ParticlesDemo, opaqueBackground), 1},
 	{(uint16_t)offsetof(ParticlesDemo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(ParticlesDemo, scale9Grid), 0},
+	{(uint16_t)offsetof(ParticlesDemo, _clipBd), 0},
 	{(uint16_t)offsetof(ParticlesDemo, _cacheBd), 0},
 	{(uint16_t)offsetof(ParticlesDemo, _ct), 0},
 	{(uint16_t)offsetof(ParticlesDemo, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class ParticlesDemo_class = {
 	"ParticlesDemo", &FlxGame_class, (void *(*)(void))ParticlesDemo_new,
 	.gvt = &ParticlesDemo_gvt,
 	.gcRefs = ParticlesDemo_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 ParticlesDemo *ParticlesDemo_new(void)
