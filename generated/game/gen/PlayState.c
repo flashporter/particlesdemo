@@ -186,7 +186,7 @@ void PlayState_onGravity(PlayState *self)
 		}
 		/* Just for the sake of completeness let's go ahead and make this change happen */
 		/* to all of the currently emitted particles as well. */
-		for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, AS3_NN(FlxEmitter *, self->theEmitter)->members)->length); i++) {
+		for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxEmitter *, self->theEmitter)->members))); i++) {
 			AS3_NN(FlxPoint *, AS3_NN(FlxParticle *, ((FlxParticle *)any_cast(List_get(AS3_NN(FlxEmitter *, self->theEmitter)->members, i), &FlxParticle_class)))->acceleration)->y = 200;
 			/* Cast the pixel from the emitter as a particle so we can use it */
 		}
@@ -199,7 +199,7 @@ void PlayState_onGravity(PlayState *self)
 			AS3_NN(FlxSprite *, self->floor_)->visible = false;
 			FlxObject_set_solid((FlxObject *)self->floor_, false);
 		}
-		for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, AS3_NN(FlxEmitter *, self->theEmitter)->members)->length); i++) {
+		for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxEmitter *, self->theEmitter)->members))); i++) {
 			AS3_NN(FlxPoint *, AS3_NN(FlxParticle *, ((FlxParticle *)any_cast(List_get(AS3_NN(FlxEmitter *, self->theEmitter)->members, i), &FlxParticle_class)))->acceleration)->y = 0;
 		}
 		FlxText_set_text(self->topText, "Gravity: OFF");
