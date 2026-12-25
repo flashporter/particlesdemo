@@ -25,6 +25,7 @@ const As3Class FlxEmitter_class = {
 	.gvt = &FlxEmitter_gvt,
 	.gcRefs = FlxEmitter_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "org.flixel::FlxEmitter",
 };
 
 FlxEmitter *FlxEmitter_new(Number X, Number Y, Number Size)
@@ -104,7 +105,7 @@ void FlxEmitter_destroy(FlxEmitter *self)
  *
  * @return	This FlxEmitter instance (nice for chaining stuff together, if you're into that).
  */
-FlxEmitter *FlxEmitter_makeParticles(FlxEmitter *self, const void *Graphics, uint32_t Quantity, uint32_t BakedRotations, bool Multiple, Number Collide)
+FlxEmitter *FlxEmitter_makeParticles(FlxEmitter *self, const void *Graphics_, uint32_t Quantity, uint32_t BakedRotations, bool Multiple, Number Collide)
 {
 	uint32_t totalFrames = 0;
 	FlxSprite *sprite = NULL;
@@ -116,7 +117,7 @@ FlxEmitter *FlxEmitter_makeParticles(FlxEmitter *self, const void *Graphics, uin
 	totalFrames = 1;
 	if (Multiple) {
 		sprite = FlxSprite_new(0, 0, NULL);
-		FlxSprite_loadGraphic((FlxSprite *)sprite, Graphics, true, false, 0, 0, false);
+		FlxSprite_loadGraphic((FlxSprite *)sprite, Graphics_, true, false, 0, 0, false);
 		totalFrames = AS3_NN(FlxSprite *, sprite)->frames;
 		V_FlxBasic_destroy(sprite);
 	}
@@ -130,16 +131,16 @@ FlxEmitter *FlxEmitter_makeParticles(FlxEmitter *self, const void *Graphics, uin
 		if (Multiple) {
 			randomFrame = AS3_UINT((FlxG_random() * totalFrames));
 			if ((int64_t)BakedRotations > (int64_t)0) {
-				FlxSprite_loadRotatedGraphic((FlxSprite *)particle, Graphics, BakedRotations, (int32_t)(randomFrame), false, false);
+				FlxSprite_loadRotatedGraphic((FlxSprite *)particle, Graphics_, BakedRotations, (int32_t)(randomFrame), false, false);
 			} else {
-				FlxSprite_loadGraphic((FlxSprite *)particle, Graphics, true, false, 0, 0, false);
+				FlxSprite_loadGraphic((FlxSprite *)particle, Graphics_, true, false, 0, 0, false);
 				FlxSprite_set_frame((FlxSprite *)particle, randomFrame);
 			}
 		} else {
 			if ((int64_t)BakedRotations > (int64_t)0) {
-				FlxSprite_loadRotatedGraphic((FlxSprite *)particle, Graphics, BakedRotations, (-1), false, false);
+				FlxSprite_loadRotatedGraphic((FlxSprite *)particle, Graphics_, BakedRotations, (-1), false, false);
 			} else {
-				FlxSprite_loadGraphic((FlxSprite *)particle, Graphics, false, false, 0, 0, false);
+				FlxSprite_loadGraphic((FlxSprite *)particle, Graphics_, false, false, 0, 0, false);
 			}
 		}
 		if (Collide > 0) {
@@ -328,10 +329,10 @@ void FlxEmitter_setRotation(FlxEmitter *self, Number Min, Number Max)
  *
  * @param	Object		The <code>FlxObject</code> that you want to sync up with.
  */
-void FlxEmitter_at(FlxEmitter *self, FlxObject *Object)
+void FlxEmitter_at(FlxEmitter *self, FlxObject *Object_)
 {
 	AS3_SELF(self);
-	FlxObject_getMidpoint((FlxObject *)Object, self->_point);
+	FlxObject_getMidpoint((FlxObject *)Object_, self->_point);
 	self->x = (AS3_NN(FlxPoint *, self->_point)->x - (AS3_SAR(AS3_INT(self->width), 1)));
 	self->y = (AS3_NN(FlxPoint *, self->_point)->y - (AS3_SAR(AS3_INT(self->height), 1)));
 }

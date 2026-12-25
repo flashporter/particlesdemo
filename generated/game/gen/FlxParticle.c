@@ -50,6 +50,7 @@ const As3Class FlxParticle_class = {
 	.gvt = &FlxParticle_gvt,
 	.gcRefs = FlxParticle_gcRefs,
 	.gcRefCount = 25,
+	.qualified = "org.flixel::FlxParticle",
 };
 
 FlxParticle *FlxParticle_new(void)
